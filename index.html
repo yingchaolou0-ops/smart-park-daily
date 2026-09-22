@@ -1,142 +1,42 @@
-<!doctype html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#111827">
-<link rel="manifest" href="manifest.webmanifest">
-<title>智慧园区日报 POC</title>
-<style>
-:root{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;color:#111827;background:#f5f7fb}
-*{box-sizing:border-box} body{margin:0;padding-bottom:78px} header{position:sticky;top:0;z-index:5;background:#111827;color:white;padding:14px 16px}
-header b{font-size:18px} header span{font-size:12px;color:#cbd5e1;margin-left:8px}
-main{max-width:760px;margin:auto;padding:12px}.card{background:white;border:1px solid #e5e7eb;border-radius:14px;padding:14px;margin-bottom:12px}
-h2{font-size:17px;margin:0 0 10px}label{font-size:12px;font-weight:700;display:block;margin:10px 0 5px}
-input,select,textarea{width:100%;padding:11px;border:1px solid #d0d5dd;border-radius:10px;font:inherit;background:white}
-textarea{min-height:88px;resize:vertical}.combo{display:grid;grid-template-columns:1fr 1fr auto;gap:6px}.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-button{border:0;border-radius:10px;padding:10px 12px;font-weight:700}.primary{background:#111827;color:white}.secondary{background:#eef2f6}.danger{background:#fff1f2;color:#b42318}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.item{border:1px solid #e5e7eb;border-radius:10px;padding:10px;margin-top:8px}.small{font-size:12px;color:#667085}
-pre{white-space:pre-wrap;word-break:break-word;background:#fafafa;border:1px solid #e5e7eb;border-radius:10px;padding:12px;min-height:180px;font:14px/1.7 "Microsoft YaHei",sans-serif}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #ddd;display:grid;grid-template-columns:repeat(4,1fr);padding:7px max(7px,env(safe-area-inset-right)) calc(7px + env(safe-area-inset-bottom)) max(7px,env(safe-area-inset-left));z-index:10}
-.bottom button{background:white;color:#475467;font-size:12px}.bottom button.active{color:#111827;background:#f2f4f7}
-.page{display:none}.page.active{display:block}.thumbs{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.thumb{width:72px;height:72px;object-fit:cover;border-radius:8px;border:1px solid #ddd}
-@media(max-width:560px){.row,.combo{grid-template-columns:1fr}.combo button{width:100%}}
-</style>
-</head>
-<body>
-<header><b>智慧园区日报</b><span>手机 POC V0.7</span></header>
-<main>
-<section id="pToday" class="page active">
-<div class="card"><h2>新增工作</h2>
-<div class="row"><div><label>日期</label><input id="date" type="date"></div><div><label>状态</label><select id="status"><option>已完成</option><option>进行中</option><option>未开始</option><option>延期</option></select></div></div>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#8a6a3f"><title>智慧园区日报 PC Web V1</title><link rel="manifest" href="./manifest.webmanifest"><link rel="stylesheet" href="./styles.css"></head><body>
+<div class="app"><aside><div class="brand">智慧园区日报<span>PC Web V1</span></div><nav>
+<button class="nav active" data-page="workspace">今日工作台</button><button class="nav" data-page="reports">日报中心</button><button class="nav" data-page="history">历史日报</button><button class="nav" data-page="summary">周报 / 月报</button><button class="nav" data-page="library">素材库</button><button class="nav" data-page="settings">设置</button></nav>
+<div class="aside-note">当前：本地数据模式<br><small>下一阶段接 Supabase 后 PC / 手机共用数据</small></div></aside>
+<main><header><div><h1 id="pageTitle">今日工作台</h1><p id="pageSub">录入工作 → 生成钉钉模板 → 确认入库</p></div><div class="header-actions"><span id="todayChip"></span><button id="exportBtn" class="ghost">导出备份</button><label class="ghost file">导入备份<input id="importInput" type="file" accept=".json"></label></div></header>
 
-<label>办公地</label><div class="combo"><select id="placeSel"></select><input id="place" placeholder="也可手输"><button class="secondary" onclick="clr('place')">清除</button></div>
-<label>时间</label><div class="combo"><select id="timeSel"></select><input id="time" placeholder="也可手输"><button class="secondary" onclick="clr('time')">清除</button></div>
-<label>项目</label><div class="combo"><select id="projectSel"></select><input id="project" placeholder="也可手输"><button class="secondary" onclick="clr('project')">清除</button></div>
-<label>对象 / 厂商 / 部门</label><div class="combo"><select id="objectSel"></select><input id="object" placeholder="也可手输"><button class="secondary" onclick="clr('object')">清除</button></div>
+<section id="workspace" class="page active"><div class="workspace">
+<div class="card"><div class="title"><div><h2>新增工作事项</h2><p>办公地、时间、项目、对象：可选、可手输、可清除，手输后自动进入素材库。</p></div><button id="resetFormBtn" class="ghost">清空表单</button></div>
+<div class="grid2"><div class="field"><label>日期</label><input id="workDate" type="date"></div><div class="field"><label>状态</label><select id="status"><option>已完成</option><option selected>进行中</option><option>未开始</option><option>延期</option></select></div></div>
+<div class="field"><label>办公地</label><div class="combo"><select id="locationSelect"></select><input id="locationInput" placeholder="也可以手动输入"><button class="clear" data-target="location">清除</button></div></div>
+<div class="grid2"><div class="field"><label>时间</label><div class="combo"><select id="timeSelect"></select><input id="timeInput" placeholder="如 14:00-16:00"><button class="clear" data-target="time">清除</button></div></div><div class="field"><label>工作类型</label><select id="workType"></select></div></div>
+<div class="grid2"><div class="field"><label>项目</label><div class="combo"><select id="projectSelect"></select><input id="projectInput" placeholder="也可以手动输入"><button class="clear" data-target="project">清除</button></div></div><div class="field"><label>对象 / 厂商 / 部门</label><div class="combo"><select id="contactSelect"></select><input id="contactInput" placeholder="也可以手动输入"><button class="clear" data-target="contact">清除</button></div></div>
+<div class="field"><label>做了什么 *</label><textarea id="action" rows="4" placeholder="可直接写流水账"></textarea></div>
+<div class="grid2"><div class="field"><label>成果 / 结论</label><textarea id="result" rows="3"></textarea></div><div class="field"><label>难点 / 延期原因</label><textarea id="difficulty" rows="3"></textarea></div></div>
+<div class="field"><label>下一步 / 需协助</label><textarea id="next" rows="3"></textarea></div>
+<div class="field"><label>图片附件</label><label class="upload">选择图片（最多5张，自动压缩）<input id="photoInput" type="file" accept="image/*" multiple></label><div id="photoPreview" class="thumbs"></div></div>
+<div class="actions"><button id="addWorkBtn" class="primary">加入今日工作</button><button id="saveDraftBtn" class="secondary">保存前置字段到素材库</button></div></div>
 
-<label>工作类型</label><select id="type">
-<option>方案设计</option><option>图纸/设计院</option><option>厂商技术对接</option><option>内部协同</option><option>会议/评审</option><option>项目管控</option><option>技术/设备选型</option><option>POC/测试</option><option>现场踏勘</option><option>招采投标</option><option>资料成果</option><option>模型/效果</option><option>出差/考察</option><option>其他</option>
-</select>
-
-<label>做了什么</label><textarea id="action" placeholder="直接写流水账即可"></textarea>
-<label>成果 / 结论</label><textarea id="result" placeholder="可留空"></textarea>
-<label>难点 / 延期原因</label><textarea id="difficulty" placeholder="可留空"></textarea>
-<label>下一步 / 需协助</label><textarea id="next" placeholder="可留空"></textarea>
-
-<label>图片附件（可多选）</label><input id="photos" type="file" accept="image/*" multiple>
-<div id="thumbs" class="thumbs"></div>
-
-<div class="actions"><button class="primary" id="addBtn">加入今日工作</button><button class="secondary" id="generateBtn">生成日报</button></div>
-</div>
-
-<div class="card"><h2>今日事项</h2><div id="items"></div></div>
-<div class="card"><h2>日报预览</h2><pre id="preview">尚未生成。</pre>
-<div class="actions"><button class="primary" id="copyBtn">复制日报</button><button class="secondary" id="deepBtn">去 DeepSeek 润色</button><button class="secondary" id="pasteBtn">粘贴润色结果</button><button class="primary" id="saveReportBtn">确认入库</button></div>
-<p class="small">DeepSeek 免费模式：自动复制提示词并打开网页；你粘贴发送，复制结果后回本页点“粘贴润色结果”。</p></div>
+<div class="card preview"><div class="title"><div><h2>钉钉日报预览</h2><p>固定输出：办公地 / 今日工作总结 / 明日工作计划</p></div><span id="reportState" class="pill">未生成</span></div>
+<div class="field"><label>办公地</label><div id="reportLocation" class="readonly">尚未生成</div></div>
+<div class="field"><label>今日工作总结</label><textarea id="reportToday" rows="13"></textarea></div>
+<div class="field"><label>明日工作计划</label><textarea id="reportTomorrow" rows="8"></textarea></div>
+<div class="buttons"><button id="generateReportBtn" class="primary">生成日报</button><button id="polishBtn" class="secondary">本地规则润色</button><button id="deepSeekBtn" class="secondary">DeepSeek 免费润色</button><button id="pasteAiBtn" class="ghost">粘贴 AI 结果</button><button id="copyTodayBtn" class="ghost">复制今日总结</button><button id="copyTomorrowBtn" class="ghost">复制明日计划</button><button id="confirmReportBtn" class="success full">确认最终版并入库</button></div>
+<div class="tip"><b>规则：</b>只优化表达，不虚构时间、人员、成果、型号、数量、技术参数或进度。</div></div></div>
+<div class="card items"><div class="title"><div><h2>今日事项</h2><p id="todayItemCount">0 条</p></div><button id="clearTodayBtn" class="ghost">清空当天事项</button></div><div id="todayItems"></div></div>
 </section>
 
-<section id="pHistory" class="page"><div class="card"><h2>日报数据库</h2><div id="history"></div></div></section>
-<section id="pSummary" class="page"><div class="card"><h2>周报 / 月报</h2><select id="sumType"><option value="week">周报</option><option value="month">月报</option></select><input id="sumDate" type="date" style="margin-top:8px"><button class="primary" id="sumBtn" style="margin-top:8px">生成汇总</button><pre id="sumPreview">暂无。</pre></div></section>
-<section id="pSettings" class="page"><div class="card"><h2>设置</h2><label>钉钉发送时间</label><input id="sendTime" type="time" value="20:00"><label>发送日</label><div class="small">周一、周二、周三、周四、周五；周末不自动发送。</div><label>钉钉 Webhook（POC 仅保存）</label><input id="webhook" type="password"><button class="primary" id="saveSettings" style="margin-top:12px">保存设置</button><p class="small">真正的 20:00 自动发送需要后台定时器，不能依赖手机网页保持打开。</p></div></section>
-</main>
+<section id="reports" class="page"><div id="reportStats" class="stats"></div><div class="card"><div class="title"><div><h2>日报中心</h2><p>管理已确认日报与钉钉提交状态</p></div></div><div class="tablewrap"><table><thead><tr><th>日期</th><th>办公地</th><th>事项</th><th>项目</th><th>日报</th><th>钉钉</th><th>操作</th></tr></thead><tbody id="reportTableBody"></tbody></table></div></div></section>
 
-<div class="bottom">
-<button class="active" data-p="pToday">今日</button><button data-p="pHistory">历史</button><button data-p="pSummary">周/月报</button><button data-p="pSettings">设置</button>
-</div>
+<section id="history" class="page"><div class="card"><div class="title"><div><h2>历史日报查询</h2><p>支持月份、项目、对象、工作类型、状态筛选</p></div></div><div class="filters"><input id="filterMonth" type="month"><input id="filterProject" placeholder="项目关键字"><input id="filterContact" placeholder="对象关键字"><select id="filterType"></select><select id="filterStatus"><option value="">全部状态</option><option>已完成</option><option>进行中</option><option>未开始</option><option>延期</option></select><button id="applyFilterBtn" class="primary">筛选</button><button id="resetFilterBtn" class="ghost">重置</button></div><div id="historyResults"></div></div></section>
 
-<script>
-const $=id=>document.getElementById(id);
-const DB={items:'m_items_v07',reports:'m_reports_v07',dict:'m_dict_v07',settings:'m_settings_v07'};
-let items=JSON.parse(localStorage.getItem(DB.items)||'[]');
-let reports=JSON.parse(localStorage.getItem(DB.reports)||'[]');
-let dict=JSON.parse(localStorage.getItem(DB.dict)||'null')||{
- place:['杭州萧山区杭州湾信息港E座7楼','金华市婺城区金开现代智造园','金华氢能国际科创园','永康市长恬工业区爱岗路9号','上海信泰中心','智元创新股份有限公司','外出/出差'],
- time:['早上','上午','下午','全天','下午1:30','下午2:30','下午4:00','09:00-11:00','13:30-15:00','14:00-16:00','16:00-18:00'],
- project:['杭州大楼项目','金开科信园区','金华氢能园区','永康采购投标项目','职业技能实训基地设备采购项目','杭州湾信息港项目'],
- object:['泰科','亿联','亮通','ITC','中浙信','日立电梯','智元创新','华数','智能家居部门','行政部门','采购','项目部','设计院','外部设计院']
-};
-let settings=JSON.parse(localStorage.getItem(DB.settings)||'null')||{sendTime:'20:00',webhook:''};
-let photoData=[];
+<section id="summary" class="page"><div class="summarygrid"><div class="card"><h2>生成周报 / 月报</h2><div class="field"><label>类型</label><select id="summaryType"><option value="week">周报</option><option value="month">月报</option></select></div><div class="field"><label>选择日期</label><input id="summaryDate" type="date"></div><button id="generateSummaryBtn" class="primary full">生成汇总</button><div class="tip">按项目归并，并提取成果、风险和下一步。</div></div><div class="card"><div class="title"><h2>汇总预览</h2><button id="copySummaryBtn" class="ghost">复制</button></div><textarea id="summaryOutput" rows="28"></textarea></div></div></section>
 
-function today(){let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
-$('date').value=today();$('sumDate').value=today();$('sendTime').value=settings.sendTime;$('webhook').value=settings.webhook||'';
+<section id="library" class="page"><div id="libraryGrid" class="libgrid"></div></section>
 
-function save(){localStorage.setItem(DB.items,JSON.stringify(items));localStorage.setItem(DB.reports,JSON.stringify(reports));localStorage.setItem(DB.dict,JSON.stringify(dict));localStorage.setItem(DB.settings,JSON.stringify(settings))}
-function opts(id,key,label){$(id).innerHTML=`<option value="">${label}</option>`+dict[key].map(x=>`<option>${x}</option>`).join('')}
-function refresh(){opts('placeSel','place','选择办公地');opts('timeSel','time','选择时间');opts('projectSel','project','选择项目');opts('objectSel','object','选择对象')}
-refresh();
-[['placeSel','place'],['timeSel','time'],['projectSel','project'],['objectSel','object']].forEach(([s,i])=>$(s).onchange=()=>{if($(s).value)$(i).value=$(s).value});
-window.clr=id=>{$(id).value=''; let s=id+'Sel'; if($(s))$(s).value='';};
-
-$('photos').onchange=async e=>{
- photoData=[];
- for(const f of [...e.target.files].slice(0,6)){
-   const data=await new Promise(res=>{const r=new FileReader();r.onload=()=>res(r.result);r.readAsDataURL(f)});
-   photoData.push({name:f.name,data});
- }
- $('thumbs').innerHTML=photoData.map(p=>`<img class="thumb" src="${p.data}" title="${p.name}">`).join('');
-};
-
-function remember(key,val){val=(val||'').trim();if(val&&!dict[key].includes(val))dict[key].push(val)}
-function add(){
- if(!$('action').value.trim())return alert('至少填写“做了什么”');
- remember('place',$('place').value);remember('time',$('time').value);remember('project',$('project').value);remember('object',$('object').value);
- items.push({id:Date.now(),date:$('date').value,status:$('status').value,place:$('place').value.trim(),time:$('time').value.trim(),project:$('project').value.trim(),object:$('object').value.trim(),type:$('type').value,action:$('action').value.trim(),result:$('result').value.trim(),difficulty:$('difficulty').value.trim(),next:$('next').value.trim(),photos:photoData});
- save();refresh();['time','project','object','action','result','difficulty','next'].forEach(x=>$(x).value='');photoData=[];$('thumbs').innerHTML='';$('photos').value='';renderItems();generate();
-}
-function renderItems(){
- let rs=items.filter(x=>x.date===$('date').value);
- $('items').innerHTML=rs.length?rs.map(x=>`<div class="item"><b>${x.time||'未记时间'}｜${x.project||'未填项目'}${x.object?'｜'+x.object:''}</b><div class="small">${x.type}｜${x.status}</div><div>${x.action}</div>${x.photos?.length?`<div class="small">附件：${x.photos.length} 张</div>`:''}<button class="danger" onclick="del(${x.id})" style="margin-top:8px">删除</button></div>`).join(''):'暂无';
-}
-window.del=id=>{items=items.filter(x=>x.id!==id);save();renderItems();generate()};
-
-function build(){
- let rs=items.filter(x=>x.date===$('date').value);if(!rs.length)return '尚未添加工作记录。';
- let places=[...new Set(rs.map(x=>x.place).filter(Boolean))],s=`办公地：\n${places.join('、')||'-'}\n\n今日工作总结：\n`;
- rs.forEach((x,i)=>{let h=[x.time,x.project,x.object,x.type,x.status].filter(Boolean).join('｜');s+=`\n${i+1}、${h}\n${x.action}`;if(x.result)s+=`\n成果/结论：${x.result}`;if(x.difficulty)s+=`\n难点/延期原因：${x.difficulty}`;if(x.next)s+=`\n下一步/需协助：${x.next}`;if(x.photos?.length)s+=`\n附件：${x.photos.length}张`;s+='\n'});
- let p=rs.filter(x=>x.status!=='已完成'||x.next);s+='\n明日工作计划：\n';if(!p.length)s+='-\n';else p.forEach((x,i)=>s+=`${i+1}、${x.next||'继续推进'+(x.project||x.type)+'相关事项'}\n`);
- return s;
-}
-function generate(){$('preview').textContent=build()}
-function copyText(t){let a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}
-$('copyBtn').onclick=()=>{copyText($('preview').textContent);alert('已复制')};
-$('deepBtn').onclick=()=>{let prompt=`请润色以下智慧园区解决方案工程师日报。要求：不得虚构任何事实、时间、成果、人员、技术参数或进度；保留设备型号、数量、参数、项目名；去口语化、减少重复；按“工作事项—成果/结论—状态—难点/延期原因—下一步/需协助”组织；没有的信息不要补。输出可直接提交的中文日报正文。\n\n${$('preview').textContent}`;copyText(prompt);window.open('https://chat.deepseek.com/','_blank');alert('已复制润色内容，并尝试打开 DeepSeek。粘贴发送即可。')};
-$('pasteBtn').onclick=async()=>{try{let t=await navigator.clipboard.readText();if(t)$('preview').textContent=t;else alert('剪贴板为空')}catch(e){alert('当前浏览器不允许直接读取剪贴板，请长按粘贴到预览框暂存。')}};
-$('saveReportBtn').onclick=()=>{let d=$('date').value,text=$('preview').textContent;if(!text||text==='尚未生成。')return alert('请先生成日报');let idx=reports.findIndex(x=>x.date===d),r={date:d,text,createdAt:new Date().toISOString()};if(idx>=0)reports[idx]=r;else reports.push(r);save();renderHistory();alert('已确认并入库')};
-$('addBtn').onclick=add;$('generateBtn').onclick=generate;
-
-function renderHistory(){$('history').innerHTML=reports.length?[...reports].sort((a,b)=>b.date.localeCompare(a.date)).map(r=>`<div class="item"><b>${r.date}</b><div class="small">${r.text.slice(0,80)}...</div><button class="secondary" onclick="viewR('${r.date}')">查看</button></div>`).join(''):'暂无已确认日报'}
-window.viewR=d=>{let r=reports.find(x=>x.date===d);if(r)alert(r.text)};
-
-function weekRange(ds){let d=new Date(ds+'T00:00:00'),day=(d.getDay()+6)%7,a=new Date(d);a.setDate(d.getDate()-day);let b=new Date(a);b.setDate(a.getDate()+6);return[a,b]}
-function fmt(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
-$('sumBtn').onclick=()=>{let ds=$('sumDate').value,start,end,title;if($('sumType').value==='week'){[start,end]=weekRange(ds);title=`工作周报｜${fmt(start)} 至 ${fmt(end)}`}else{let d=new Date(ds+'T00:00:00');start=new Date(d.getFullYear(),d.getMonth(),1);end=new Date(d.getFullYear(),d.getMonth()+1,0);title=`工作月报｜${d.getFullYear()}年${d.getMonth()+1}月`}let rs=reports.filter(r=>r.date>=fmt(start)&&r.date<=fmt(end));$('sumPreview').textContent=rs.length?title+'\n\n'+rs.map(r=>`【${r.date}】\n${r.text}`).join('\n\n'):'该周期暂无已确认日报。'};
-$('saveSettings').onclick=()=>{settings.sendTime=$('sendTime').value;settings.webhook=$('webhook').value.trim();save();alert('设置已保存')};
-
-document.querySelectorAll('.bottom button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.bottom button').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));$(b.dataset.p).classList.add('active');if(b.dataset.p==='pHistory')renderHistory()});
-
-if('serviceWorker' in navigator) navigator.serviceWorker.register('service-worker.js').catch(()=>{});
-renderItems();generate();renderHistory();
-</script>
-</body></html>
+<section id="settings" class="page"><div class="settingsgrid"><div class="card"><h2>日报提醒</h2><div class="field"><label>工作日提醒时间</label><input id="reminderTime" type="time"></div><div id="weekdayRow" class="weekdays"></div><label class="check"><input id="skipWeekend" type="checkbox"> 周末不提醒</label><button id="saveSettingsBtn" class="primary">保存设置</button><p class="note">静态网页关闭后无法自行后台运行；你现有 ChatGPT 工作日 20:00 提醒继续保留。</p></div>
+<div class="card"><h2>AI 润色</h2><div class="option active"><b>本地规则润色</b><span>免费，无需账号。</span></div><div class="option"><b>DeepSeek 网页辅助</b><span>复制提示词 → 打开 DeepSeek → 回填结果。</span></div><div class="tip">不保存 DeepSeek / ChatGPT 密码。</div></div>
+<div class="card"><h2>钉钉日志模板</h2><div class="template"><b>信息管理中心统一日报</b><span>办公地（必填）</span><span>今日工作总结（必填）</span><span>明日工作计划</span></div><p class="note">已删除群机器人 Webhook；你的实际入口是钉钉“日志”。</p></div>
+<div class="card"><h2>未来 Supabase 数据库</h2><div class="codes"><code>work_items</code><code>daily_reports</code><code>projects</code><code>contacts</code><code>locations</code><code>attachments</code><code>report_templates</code><code>settings</code></div><p class="note">接入后 PC 与手机共用同一数据。</p></div></div></section>
+</main></div>
+<div id="modal" class="modal"><div class="modalbox"><button id="modalClose" class="x">×</button><h2 id="modalTitle"></h2><div id="modalContent"></div></div></div>
+<script src="./app.js"></script></body></html>
